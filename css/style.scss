@@ -1,0 +1,293 @@
+@charset "UTF-8";
+@use 'reset';
+@use 'font';
+
+html { font-size: 10px; } 
+body { font-family: "Pretendard", sans-serif; color: #333; }
+.container { width: 1600px; margin: 0 auto; }
+
+// 기존 헤더 및 히어로 코드는 그대로 유지/보완
+header {
+    height: 9rem; display: flex; justify-content: center; align-items: center; position: relative; z-index: 10; 
+    .container {
+        display: flex; justify-content: space-between; align-items: center;
+        nav {
+            .gnb {
+                display: flex; height: 100%;
+                & > li {
+                    font-size: 2.2rem; font-weight: 600; position: relative; display: flex; align-items: center; height: 9rem;
+                    &:hover .lnb { opacity: 1; visibility: visible; }
+                    & > a { padding: 0 5rem; color: #222; }
+                    .lnb {
+                        position: absolute; top: 100%; width: 200px; left: 50%; transform: translateX(-50%); background: #fff; opacity: 0; visibility: hidden; transition: .25s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                        li {
+                            font-size: 1.8rem; font-weight: 400; height: 5rem; border-bottom: 1px solid #ddd;
+                            &:last-child { border-bottom: 0; }
+                            &:hover { background: #093D96; a { color: #fff; } }
+                            a { display: flex; justify-content: center; align-items: center; height: 100%; color: #555; }
+                        }
+                    }
+                }
+            }
+        }
+        .login_box { display: flex; align-items: center; gap: 1.6rem; }
+    }
+}
+
+#hero {
+    position: relative; overflow: hidden; height: 650px;
+    img { width: 100%; height: 100%; object-fit: cover; }
+    .container {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        .textbox {
+            display: flex; flex-direction: column;
+            .top { font-size: 1.4rem; margin-bottom: 2rem; color: #065ED1; font-weight: 700; letter-spacing: 0.1rem; }
+            strong { font-size: 6rem; margin-bottom: 2rem; color: #222; line-height: 1.3; }
+            p { font-size: 2rem; margin-bottom: 4rem; color: #555; line-height: 1.6; }
+            .btn {
+                font-size: 1.8rem; color: #fff; background: #065ED1; width: 180px; height: 5.5rem; display: flex; justify-content: center; align-items: center; border-radius: 0.4rem; font-weight: 500;
+                &:hover { background: #0449a5; }
+            }
+        }
+    }
+}
+
+// ------------------------------------------
+// 새롭게 추가되는 디자인 섹션 코드 영역
+// ------------------------------------------
+#section_box {
+
+    // SECTION 1: 타이틀 좌측 + 우측 가로 4열 카드 배치
+    #section1 {
+        padding: 12rem 0; background: #fff;
+        .container { display: flex; justify-content: space-between; align-items: flex-start; }
+        
+        .section_title {
+            width: 350px; position: relative;
+            span { font-size: 1.4rem; color: #065ED1; font-weight: 700; }
+            h2 { font-size: 4rem; font-weight: 700; color: #222; margin: 2rem 0; line-height: 1.4; }
+            p { font-size: 1.8rem; color: #666; line-height: 1.6; margin-bottom: 4rem; }
+            .more_btn { font-size: 1.6rem; color: #222; border-bottom: 1px solid #222; padding-bottom: 0.5rem; font-weight: 500; }
+        }
+
+        .product_grid {
+            display: flex; gap: 2.4rem; width: calc(100% - 400px);
+            .prod_card {
+                flex: 1; background: #f8f9fa; border-radius: 0.8rem; padding: 4rem 3rem; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; transition: all 0.3s;
+                h3 { font-size: 2.2rem; font-weight: 600; color: #222; margin-bottom: 1.5rem; }
+                .view_btn { font-size: 1.4rem; color: #888; margin-bottom: 3rem; }
+                img { max-width: 100%; height: auto; margin-top: auto; object-fit: contain; }
+                
+                &:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+
+                // 첫 번째 하이라이트 블루 카드 디자인
+                &.main_card {
+                    background: #093D96; color: #fff;
+                    .badge { position: absolute; top: 2.5rem; left: 3rem; background: #FFB800; color: #222; font-size: 1.2rem; font-weight: 700; padding: 0.4rem 1.2rem; border-radius: 2rem; }
+                    h3 { color: #fff; margin-top: 2rem; }
+                    p { font-size: 1.6rem; color: #dee2e6; line-height: 1.5; margin-bottom: 2rem; }
+                    .view_btn { color: #fff; border-bottom: 1px solid #fff; padding-bottom: 0.2rem; }
+                }
+            }
+        }
+    }
+
+    // SECTION 2: 어두운 네이비 배경 섹션 (좌측 정보/썸네일 + 우측 큰 이미지)
+    #section2 {
+        background: #001c4a; padding: 10rem 0; color: #fff;
+        .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .install_info {
+            width: 500px;
+            span { font-size: 1.4rem; color: #3a86ff; font-weight: 600; }
+            h2 { font-size: 4rem; font-weight: 700; margin: 2rem 0; }
+            p { font-size: 1.8rem; color: #a5b4fc; line-height: 1.6; margin-bottom: 5rem; }
+            
+            .thumb_grid {
+                display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 4rem;
+                img { width: 100%; border-radius: 0.4rem; opacity: 0.6; transition: 0.3s; &:hover { opacity: 1; } }
+            }
+            .more_link { display: inline-block; font-size: 1.6rem; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 1.5rem 4rem; border-radius: 3rem; &:hover { background: #fff; color: #001c4a; } }
+        }
+        .install_main_img { width: calc(100% - 560px); img { width: 100%; border-radius: 0.8rem; } }
+    }
+
+    // SECTION 3: 밝은 블루빛 배경 + 지도 레이아웃
+    #section3 {
+        padding: 12rem 0; background: #f0f4f9;
+        .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .network_info {
+            width: 650px;
+            span { font-size: 1.4rem; color: #065ED1; font-weight: 700; }
+            h2 { font-size: 4rem; font-weight: 700; margin: 2rem 0; line-height: 1.4; color: #222; }
+            p { font-size: 1.8rem; color: #666; line-height: 1.6; margin-bottom: 5rem; }
+
+            .card_box {
+                display: flex; gap: 2rem; margin-bottom: 5rem;
+                .net_card {
+                    flex: 1; background: #fff; padding: 3rem 2rem; border-radius: 0.6rem; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+                    img { height: 50px; margin-bottom: 2rem; }
+                    h4 { font-size: 1.8rem; font-weight: 600; color: #222; margin-bottom: 1rem; }
+                    p { font-size: 1.4rem; color: #777; line-height: 1.5; margin-bottom: 0; }
+                }
+            }
+
+            .btn_group {
+                display: flex; gap: 1.6rem;
+                a {
+                    width: 160px; height: 5rem; display: flex; justify-content: center; align-items: center; font-size: 1.6rem; border-radius: 0.4rem; font-weight: 500;
+                    &.btn_blue { background: #065ED1; color: #fff; }
+                    &.btn_line { border: 1px solid #065ED1; color: #065ED1; background: #fff; }
+                }
+            }
+        }
+        .map_area { width: 500px; text-align: center; img { max-width: 100%; height: auto; } }
+    }
+
+    // SECTION 4: 반반 분할 레이아웃 수정본
+    #section4 {
+        padding: 12rem 0; 
+        background: #fff;
+
+        .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: stretch; // 💡 핵심: 두 요소의 높이를 똑같이 맞춰서 정렬을 정돈합니다.
+            gap: 5rem; // 두 박스 사이의 간격 균일화
+        }
+
+        .notice_area {
+            width: 55%; // 시안 비율에 맞춰 약간 조정
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; // 내부 콘텐츠 상하 균등 분배
+
+            .title_row {
+                display: flex; 
+                justify-content: space-between; 
+                align-items: flex-end; 
+                border-bottom: 2px solid #222; 
+                padding-bottom: 2rem; 
+                margin-bottom: 1rem;
+
+                h3 { font-size: 2.6rem; font-weight: 700; color: #222; }
+                .more_plus { font-size: 1.5rem; color: #666; text-decoration: none; }
+            }
+
+            .notice_list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    display: flex; 
+                    align-items: center; 
+                    padding: 2.2rem 0; // 시안 느낌에 맞춰 패딩 소폭 증가
+                    border-bottom: 1px solid #eee; 
+                    font-size: 1.6rem;
+
+                    .cate {
+                        width: 70px; 
+                        padding: 0.4rem 0; 
+                        text-align: center; 
+                        font-size: 1.3rem; 
+                        font-weight: 600; 
+                        border-radius: 0.3rem; 
+                        margin-right: 2rem;
+                        flex-shrink: 0; // 텍스트가 줄어들어도 영역 유지
+
+                        &.alert { background: #fee2e2; color: #ef4444; }
+                        &.news { background: #e0f2fe; color: #0369a1; }
+                        &.event { background: #fef3c7; color: #d97706; }
+                    }
+
+                    a { 
+                        flex: 1; 
+                        color: #333; 
+                        text-decoration: none;
+                        white-space: nowrap; 
+                        overflow: hidden; 
+                        text-overflow: ellipsis; 
+                        &:hover { text-decoration: underline; } 
+                    }
+
+                    .date { color: #aaa; font-size: 1.4rem; margin-left: 2rem; }
+                }
+            }
+        }
+
+        .cs_banner {
+    width: 42%; 
+    background: url('../images/water_bg.png') no-repeat center / cover; 
+    border-radius: 1.2rem; 
+    padding: 5rem 4.5rem; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    height: 520px; 
+    box-sizing: border-box; 
+    color: #fff;
+
+    .banner_txt {
+        text-align: left;
+
+        .sub_title { font-size: 1.3rem; color: rgba(255, 255, 255, 0.7); font-weight: 600; letter-spacing: 0.1rem; display: block; margin-bottom: 1rem; }
+        h4 { font-size: 3.2rem; font-weight: 700; margin: 0 0 1.5rem 0; line-height: 1.4; color: #fff; }
+        p.desc { font-size: 1.6rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 4rem; line-height: 1.5; }
+        
+        .info_list {
+            list-style: none; padding: 0; margin: 0;
+            li {
+                font-size: 1.8rem; margin-bottom: 1.2rem; font-weight: 500; color: #fff;
+                &:last-child { margin-bottom: 0; font-size: 1.5rem; color: rgba(255, 255, 255, 0.7); }
+            }
+        }
+    } // .banner_txt 닫기
+
+    .cs_link_btn { 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        width: 100%; 
+        height: 6rem; 
+        background: #FFB800; 
+        color: #222; 
+        font-size: 1.8rem; 
+        font-weight: 700; 
+        border-radius: 0.6rem; 
+        text-decoration: none;
+        margin-top: 4rem;
+        transition: 0.2s; 
+        &:hover { background: #ffa600; } 
+    } // .cs_link_btn 닫기
+} // .cs_banner 최종 닫기
+
+} // 💡 중요: #section4 부모 영역을 완전히 닫아주는 중괄호
+} // 💡 중요: #section_box 전체를 완전히 닫아주는 중괄호
+// ------------------------------------------
+// FOOTER 스타일 영역
+// ------------------------------------------
+footer {
+    background: #111; padding: 6rem 0; color: #888; font-size: 1.4rem;
+    .container { display: flex; justify-content: space-between; align-items: center; }
+    
+    .f_logo { img { height: 3rem; filter: grayscale(1) brightness(1.5); } }
+    
+    .f_info {
+        width: 60%;
+        .f_menu {
+            display: flex; gap: 3rem; margin-bottom: 2rem;
+            li {
+                a {
+                    color: #bbb; font-weight: 500; font-size: 1.5rem;
+                    &:hover { color: #fff; }
+                }
+                &:nth-child(3) a { color: #fff; font-weight: 700; } // 개인정보처리방침 강조
+            }
+        }
+        address { line-height: 1.8; font-style: normal; letter-spacing: 0.05rem; }
+    }
+    
+    .f_awards { display: flex; gap: 1.5rem; img { height: 4.5rem; opacity: 0.5; } }
+}

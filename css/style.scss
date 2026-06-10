@@ -161,7 +161,7 @@ header {
             width: 55%; // 시안 비율에 맞춰 약간 조정
             display: flex;
             flex-direction: column;
-            justify-content: space-between; // 내부 콘텐츠 상하 균등 분배
+            justify-content: flex-start; // 타이틀 바로 아래에 목록 배치
 
             .title_row {
                 display: flex; 
